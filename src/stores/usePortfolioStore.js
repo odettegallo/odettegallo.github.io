@@ -99,7 +99,6 @@ export const usePortfolioStore = defineStore('portfolio', {
 
     // --- Contacto/Social ---
     contact: {
-      email: 'odettegallo@outlook.es', 
       linkedin: 'https://www.linkedin.com/in/odette-gallo-mart%C3%ADnez-35913b271/',   
       github: 'https://github.com/odettegallo',
     }
