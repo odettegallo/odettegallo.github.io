@@ -1,5 +1,6 @@
 <template>
   <v-card 
+    :id="project.id === 0 ? 'credia' : undefined"
     class="pa-6 mb-8 elevation-6" 
     rounded="lg"
     border="md"
@@ -30,10 +31,11 @@
     <v-divider class="my-6"></v-divider>
 
     <v-row>
-      <v-col cols="12" sm="6" class="py-1">
+      <v-col v-if="project.demoUrl" cols="12" sm="6" class="py-1">
         <v-btn 
           :href="project.demoUrl" 
           target="_blank" 
+          rel="noopener noreferrer"
           color="primary" 
           variant="flat"
           size="large" 
@@ -43,10 +45,11 @@
           Ver Demo Funcional
         </v-btn>
       </v-col>
-      <v-col cols="12" sm="6" class="py-1">
+      <v-col cols="12" :sm="project.demoUrl ? 6 : 12" class="py-1">
         <v-btn 
           :href="project.repoUrl" 
           target="_blank" 
+          rel="noopener noreferrer"
           color="grey-darken-3" 
           variant="outlined"
           size="large" 
@@ -61,8 +64,6 @@
 </template>
 
 <script setup>
-import { defineProps } from 'vue';
-
 defineProps({
   project: {
     type: Object,
@@ -71,7 +72,7 @@ defineProps({
       name: 'Proyecto de Ejemplo',
       description: 'Descripción no disponible',
       technologies: [],
-      demoUrl: '#',
+      demoUrl: '',
       repoUrl: '#',
     }),
   },

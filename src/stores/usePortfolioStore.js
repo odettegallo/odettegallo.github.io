@@ -4,24 +4,30 @@ export const usePortfolioStore = defineStore('portfolio', {
   state: () => ({
     // --- Datos Principales ---
     name: 'Odette Gallo Martínez',
-    title: 'Full Stack Java & Front-End Developer',
-    tagline: 'Desarrolladora Full Stack Java & Profesional TI',
-    summary: '¡Hola! Soy Odette Gallo Martínez. Tras consolidar mi base en el desarrollo Front-End (Vue.js) y mi experiencia en TI, he expandido mis competencias técnicas completando el bootcamp de Desarrollo de Aplicaciones Full Stack Java. Poseo una base formal como Administradora Pública de la Universidad de Valparaíso y soy Profesional Certificada en Soporte de Tecnologías de la Información de Google. Mi enfoque combina la visión analítica y de procesos con un sólido dominio técnico para construir aplicaciones web eficientes de extremo a extremo.',
+    title: 'Especialista en Transformación Digital & Full Stack AI Developer',
+    tagline: 'Arquitectura RAG & LangGraph · Full Stack (Java / Vue) · GobTech',
+    summary: '¡Hola! Soy Odette Gallo Martínez, Administradora Pública (Universidad de Valparaíso) y desarrolladora con base en Java/Spring Boot y Vue.js. Hoy enfoco mi trabajo en Transformación Digital e IA Generativa aplicada (RAG, LangGraph, gobernanza, trazabilidad y automatización de procesos), combinando criterio institucional del sector público con ingeniería de software de extremo a extremo.',
     
     // --- Habilidades Técnicas ---
     technicalSkills: [
+      { category: 'IA Generativa, RAG & Gobernanza', items: ['Arquitectura RAG y agentes con LangGraph', 'Trazabilidad, evaluación y observabilidad LLM', 'Gobernanza de datos y enfoque Ley N° 21.719', 'Automatización de flujos y APIs'] },
       { category: 'Ecosistema Java & Backend', items: ['Java (POO, Colecciones, Excepciones)', 'Spring Boot (APIs REST)', 'Bases de Datos Relacionales (SQL / MySQL / PostgreSQL)', 'JPA / Hibernate'] },
       { category: 'Vue & Front-End Ecosystem', items: ['Vue.js (Composition API)', 'Pinia (manejo de estado)', 'Vue-Router (navegación)', 'Vuetify y Bootstrap (UI)', 'Integración con Firebase'] },
-      { category: 'Herramientas y Conectividad', items: ['Axios para consumo de APIs', 'Git & GitHub', 'Postman', 'Despliegue y Control de Versiones'] },
+      { category: 'Herramientas, QA & Conectividad', items: ['Docker Compose y despliegue', 'Pruebas automatizadas (pytest / APIs)', 'Git, GitHub y Postman', 'Axios para consumo de APIs'] },
     ],
     
     // --- Experiencia Adicional y Certificaciones ---
     additionalExperience: [
       {
         title: 'CV Profesional', 
-        details: ['Administradora Pública - Universidad de Valparaíso', 'Profesional Certificada en Soporte de Tecnologías de la Información - Google', 'Desarrolladora Full Stack Java Trainee', 'Más de 4 años en Gestión Administrativa y 2 años en Soporte TI'],
+        details: [
+          'Administradora Pública - Universidad de Valparaíso',
+          'Profesional Certificada en Soporte de Tecnologías de la Información - Google',
+          'Transformación Digital, IA Generativa & Desarrollo Full Stack Java',
+          'Reducción de tiempos/SLA en soporte y gestión pública con base operativa comprobable'
+        ],
         cvUrl: [
-          'https://docs.google.com/document/d/12A-tuzPs4FhmecF0gmFERo8LVv3mm6Q0/edit?usp=sharing&ouid=101854029669132058599&rtpof=true&sd=true',
+          'https://drive.google.com/file/d/1fKtekDNv8yphcmZwXeA1ZY4R3G9grhUV/view?usp=drive_link',
         ],
       },
       {
@@ -32,9 +38,7 @@ export const usePortfolioStore = defineStore('portfolio', {
         ],
       },
       {
-        title: 'Cursos Destacados (Más de 100)', 
-        
-        title: 'Cursos Destacados en Tecnología y Ciberseguridad', 
+        title: 'Cursos Destacados en Tecnología, IA y Ciberseguridad', 
         details: [
           'Transformación Digital con IA y Automatización - Academia Desafío Latam',
           'Fundamentos de Test Automation Engineer - Academia Desafío Latam',
@@ -64,11 +68,17 @@ export const usePortfolioStore = defineStore('portfolio', {
     // --- Proyectos ---
     projects: [
       {
+        id: 0,
+        name: 'CredIA — Asistente / Arquitectura IA con Gobernanza',
+        description: 'Proyecto enfocado en flujos asistidos por IA con criterios de trazabilidad, validación y control operativo para procesos exigentes.',
+        technologies: ['Python', 'LangGraph', 'RAG', 'Docker Compose', 'pytest'],
+        repoUrl: 'https://github.com/odettegallo/skillnest_1.git',
+      },
+      {
         id: 1,
         name: 'Sistema de Gestión de Biblioteca (Java Web & Servlets)',
         description: 'Aplicación web monolítica desarrollada en Java (Servlets y JSP) para la gestión integral de préstamos de libros, usuarios y catálogo bibliográfico. Implementa persistencia con H2 Database y MySQL, conectividad JDBC y ejecución sobre Apache Tomcat.',
         technologies: ['Java 21', 'Servlets', 'JSP', 'Apache Tomcat', 'MySQL', 'H2 Database', 'Eclipse / STS'],
-        //demoUrl: 'https://github.com/odettegallo',
         repoUrl: 'https://github.com/odettegallo/ProyectoBiblioteca',
       },
       {
@@ -76,7 +86,6 @@ export const usePortfolioStore = defineStore('portfolio', {
         name: 'SpringEduManager (Java & Spring Boot)',
         description: 'Proyecto integrador backend desarrollado con Spring Boot y persistencia de datos relacional, implementando arquitectura limpia y buenas prácticas para servicios web.',
         technologies: ['Java', 'Spring Boot', 'SQL', 'Maven', 'Git'],
-        //demoUrl: 'https://github.com/odettegallo',
         repoUrl: 'https://github.com/odettegallo/SpringEduManager',
       },
       {

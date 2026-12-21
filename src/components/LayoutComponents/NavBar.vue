@@ -5,7 +5,7 @@
     <v-app-bar-title class="text-subtitle-1 text-md-h6 text-white">
       <router-link to="/" class="text-white text-decoration-none">
       <v-icon left class="mr-2">mdi-folder-account</v-icon>
-      Odette Gallo - Portfolio FullStack Developer
+      Odette Gallo · Full Stack AI Developer
       </router-link>
     </v-app-bar-title>
 
@@ -13,19 +13,19 @@
 
     <div class="d-none d-md-flex align-center">
       <v-btn text to="/" class="text-white">
-        About
+        Perfil
       </v-btn>
 
       <v-btn text to="/experience" class="text-white">
-        Experience & Skills
+        Trayectoria &amp; Stack
       </v-btn>
       
       <v-btn text to="/projects" class="text-white">
-        Projects
+        Proyectos
       </v-btn>
 
       <v-btn text to="/contact" class="text-white">
-        Contact
+        Contacto
       </v-btn>
 
       <v-btn 
@@ -42,10 +42,10 @@
 
   <v-navigation-drawer v-model="drawer" app temporary>
     <v-list nav>
-      <v-list-item to="/" prepend-icon="mdi-account" title="About" link></v-list-item>
-      <v-list-item to="/experience" prepend-icon="mdi-wrench-check" title="Experience & Skills" link></v-list-item>
-      <v-list-item to="/projects" prepend-icon="mdi-laptop" title="Projects" link></v-list-item>
-      <v-list-item to="/contact" prepend-icon="mdi-email" title="Contact" link></v-list-item>
+      <v-list-item to="/" prepend-icon="mdi-account" title="Perfil" link></v-list-item>
+      <v-list-item to="/experience" prepend-icon="mdi-wrench-check" title="Trayectoria & Stack" link></v-list-item>
+      <v-list-item to="/projects" prepend-icon="mdi-laptop" title="Proyectos" link></v-list-item>
+      <v-list-item to="/contact" prepend-icon="mdi-email" title="Contacto" link></v-list-item>
       
       <v-divider class="my-2"></v-divider>
 

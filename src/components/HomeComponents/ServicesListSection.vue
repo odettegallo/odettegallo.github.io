@@ -1,8 +1,7 @@
-// src/components/ServicesListSection.vue
 <template>
   <v-row justify="center" class="my-10">
     <v-col cols="12" md="10" lg="8">
-      <v-card class="pa-6 elevation-2" rounded="xl" color="background">
+      <v-card class="pa-6 pa-md-8 elevation-2" rounded="xl" color="background">
         
         <div class="text-center mb-6">
           <v-chip color="primary" label class="text-uppercase font-weight-bold">
@@ -15,27 +14,16 @@
           <v-expansion-panel
             v-for="(service, index) in services"
             :key="index"
-            :title="service.title"
-            :color="index % 2 === 0 ? 'primary' : 'secondary'"
-            :class="index % 2 === 0 ? 'text-black' : 'text-primary'"
             rounded="lg"
-            class="mb-3"
+            class="mb-3 border"
           >
-            <template v-slot:text>
-              <v-list-item 
-                class="pa-0"
-                :color="index % 2 === 0 ? 'white' : 'primary'"
-                :subtitle="service.description"
-              >
-                <template v-slot:prepend>
-                    <v-icon 
-                      :color="index % 2 === 0 ? 'black' : 'primary'"
-                      :icon="service.icon"
-                      class="mr-4"
-                    ></v-icon>
-                </template>
-              </v-list-item>
-            </template>
+            <v-expansion-panel-title class="font-weight-medium text-primary">
+              <v-icon color="primary" :icon="service.icon" class="mr-3"></v-icon>
+              {{ service.title }}
+            </v-expansion-panel-title>
+            <v-expansion-panel-text class="text-body-2 text-grey-darken-3 pt-2">
+              {{ service.description }}
+            </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
 
@@ -47,44 +35,34 @@
 <script setup>
 const services = [
   { 
+    title: 'IA Generativa, RAG & Orquestación con LangGraph', 
+    icon: 'mdi-robot-outline', 
+    description: 'Diseño de asistentes y flujos inteligentes con recuperación de información (RAG), trazabilidad, evaluación y control operativo.' 
+  },
+  { 
+    title: 'Transformación Digital & Automatización de Procesos', 
+    icon: 'mdi-autorenew', 
+    description: 'Levantamiento y optimización de flujos administrativos y técnicos con enfoque en eficiencia, gobernanza y reducción de tiempos.' 
+  },
+  { 
     title: 'Desarrollo Back-End con Java y Spring Boot', 
     icon: 'mdi-server', 
-    description: 'Creación de lógica de servidor robusta, arquitectura limpia y desarrollo de APIs REST escalables utilizando Java y Spring Boot.' 
+    description: 'Creación de lógica de servidor robusta, arquitectura limpia y desarrollo de APIs REST escalables con Java y Spring Boot.' 
   },
   { 
     title: 'Diseño y Gestión de Bases de Datos Relacionales', 
     icon: 'mdi-database', 
-    description: 'Modelado de datos, consultas SQL eficientes y persistencia mediante JPA/Hibernate para bases de datos relacionales.' 
+    description: 'Modelado de datos, consultas SQL eficientes y persistencia mediante JPA/Hibernate para MySQL y PostgreSQL.' 
   },
   { 
-    title: 'Desarrollo de Aplicaciones Web Full Stack', 
-    icon: 'mdi-layers-triple', 
-    description: 'Integración completa de sistemas conectando interfaces de usuario dinámicas con servicios backend sólidos.' 
-  },
-  { 
-    title: 'Desarrollo de Aplicaciones Web Front-End (Vue.js)', 
+    title: 'Desarrollo Front-End Moderno (Vue.js & Vuetify)', 
     icon: 'mdi-vuejs', 
-    description: 'Creación de interfaces interactivas y modulares utilizando Vue.js, Vue Router y gestión de estado con Pinia.' 
+    description: 'Interfaces web responsivas, interactivas y modulares utilizando Vue.js, Vue Router, Pinia y Bootstrap / Vuetify.' 
   },
   { 
-    title: 'Consumo y Procesamiento de APIs REST', 
-    icon: 'mdi-api', 
-    description: 'Conexión, comunicación asíncrona y manejo de datos entre servicios utilizando Axios y Fetch.' 
-  },
-  { 
-    title: 'Control de Versiones y Gestión de Código (Git & GitHub)', 
-    icon: 'mdi-git', 
-    description: 'Gestión segura, control de cambios y trabajo colaborativo o individual del código fuente de proyectos.' 
-  },
-  { 
-    title: 'Desarrollo Responsivo y Diseño UI (Bootstrap / Vuetify)', 
-    icon: 'mdi-monitor-cellphone', 
-    description: 'Creación de sitios web adaptables a cualquier dispositivo móvil o pantalla utilizando frameworks de componentes modernos.' 
-  },
-  { 
-    title: 'Fundamentos de Soporte TI y Resolución de Problemas', 
-    icon: 'mdi-lifebuoy', 
-    description: 'Visión integral orientada a la solución de incidencias tecnológicas, optimización de procesos y soporte técnico especializado.' 
+    title: 'QA, Contenedores & Soporte TI', 
+    icon: 'mdi-docker', 
+    description: 'Entornos reproducibles con Docker Compose, pruebas automatizadas, control de versiones con Git/GitHub y resolución de incidencias.' 
   },
 ];
 </script>
