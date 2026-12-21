@@ -4,7 +4,7 @@ export const usePortfolioStore = defineStore('portfolio', {
   state: () => ({
     // --- Datos Principales ---
     name: 'Odette Gallo Martínez',
-    title: 'Especialista en Transformación Digital, IA Generativa & Full Stack',
+    title: 'Especialista en Transformación Digital & Full Stack AI Developer',
     tagline: 'Arquitectura RAG & LangGraph · Full Stack (Java / Vue) · GobTech',
     summary: '¡Hola! Soy Odette Gallo Martínez, Administradora Pública (Universidad de Valparaíso) y desarrolladora con base en Java/Spring Boot y Vue.js. Hoy enfoco mi trabajo en Transformación Digital e IA Generativa aplicada (RAG, LangGraph, gobernanza, trazabilidad y automatización de procesos), combinando criterio institucional del sector público con ingeniería de software de extremo a extremo.',
     
