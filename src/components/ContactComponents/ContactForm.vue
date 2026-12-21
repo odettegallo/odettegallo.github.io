@@ -1,41 +1,44 @@
 <template>
-  <v-col cols="12" md="6">
-    <h2 class="text-h5 mb-4 text-primary">Conversemos 👋</h2>
-    <p class="mb-6 text-medium-emphasis">
-      Estoy disponible para nuevas oportunidades y colaboraciones. ¡Envíame un mensaje directo!
+  <v-col cols="12" md="6" class="pr-md-8">
+    <h2 class="text-h5 font-weight-bold mb-2 text-primary">Conversemos 👋</h2>
+    <p class="text-body-2 mb-6 text-medium-emphasis">
+      Disponible para proyectos y roles en Transformación Digital, IA Generativa y Desarrollo Full Stack. ¡Envíame un mensaje directo!
     </p>
     
-    <v-form @submit.prevent="submitForm">
+    <v-form ref="formRef" @submit.prevent="submitForm">
       <v-text-field 
         v-model="formData.name"
         label="Nombre" 
         variant="outlined" 
-        prepend-inner-icon="mdi-account"
+        density="comfortable"
+        prepend-inner-icon="mdi-account-outline"
         required
         :rules="[v => !!v || 'El nombre es obligatorio']"
-        class="mb-4"
+        class="mb-3"
       ></v-text-field>
       
       <v-text-field 
         v-model="formData.email"
         label="Email" 
         variant="outlined" 
-        prepend-inner-icon="mdi-email"
+        density="comfortable"
+        prepend-inner-icon="mdi-email-outline"
         type="email"
         required
         :rules="[v => !!v || 'El email es obligatorio', v => /.+@.+\..+/.test(v) || 'El email debe ser válido']"
-        class="mb-4"
+        class="mb-3"
       ></v-text-field>
 
       <v-textarea
         v-model="formData.message"
         label="Tu Mensaje"
         variant="outlined"
-        rows="5"
-        prepend-inner-icon="mdi-comment-text"
+        density="comfortable"
+        rows="4"
+        prepend-inner-icon="mdi-comment-text-outline"
         required
         :rules="[v => !!v || 'El mensaje es obligatorio']"
-        class="mb-6"
+        class="mb-4"
       ></v-textarea>
 
       <v-btn 
@@ -43,6 +46,7 @@
         size="large" 
         type="submit" 
         :loading="loading"
+        rounded="lg"
         block
         append-icon="mdi-send"
       >
@@ -50,7 +54,7 @@
       </v-btn>
     </v-form>
     
-    <v-snackbar v-model="snackbar.show" :color="snackbar.color" :timeout="3000">
+    <v-snackbar v-model="snackbar.show" :color="snackbar.color" :timeout="3500">
       {{ snackbar.text }}
     </v-snackbar>
   </v-col>
@@ -59,6 +63,8 @@
 <script setup>
 import { ref } from 'vue';
 import emailjs from '@emailjs/browser'; 
+
+const formRef = ref(null);
 
 const formData = ref({
   name: '',
@@ -73,7 +79,6 @@ const snackbar = ref({
   color: ''
 });
 
-// Implementación de la funcionalidad de envío (se detalla en la sección 2)
 const submitForm = async () => {
   if (!formData.value.name || !formData.value.email || !formData.value.message) {
     snackbar.value = {
@@ -85,16 +90,15 @@ const submitForm = async () => {
   }
   
   loading.value = true;
-  // **AQUÍ VA LA LLAMADA AL SERVIDOR/SERVICIO DE EMAIL**
   
   try {
     const serviceID = 'porta_service_8xlj3jl';
     const templateID = 'template_e2ci7o6';
     const publicKey = 'YzHZQfslTp3kfGvcw';
     await emailjs.send(serviceID, templateID, {
-        from_name: formData.value.name,
-        from_email: formData.value.email,
-        message: formData.value.message
+      from_name: formData.value.name,
+      from_email: formData.value.email,
+      message: formData.value.message
     }, publicKey);
     
     snackbar.value = {
@@ -103,8 +107,7 @@ const submitForm = async () => {
       color: 'success'
     };
     
-    // Limpiar formulario
-    formData.value = { name: '', email: '', message: '' };
+    formRef.value.reset();
     
   } catch (error) {
     console.error('Error al enviar el formulario:', error);
@@ -118,13 +121,3 @@ const submitForm = async () => {
   }
 };
 </script>
-
-<style scoped>
-/* Estilos para sobriedad: usar la paleta de colores del main.js */
-.text-primary {
-  color: var(--v-theme-primary) !important;
-}
-.text-medium-emphasis {
-  color: rgba(0, 0, 0, 0.6); /* Color sobrio para el texto */
-}
-</style>
